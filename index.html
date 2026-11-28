@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>대림 환 촛불 미션</title>
+<style>
+:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg1:#141a3a;--bg2:#2a2250;--card:rgba(255,255,255,.08);--line:rgba(255,255,255,.16);--tx:#f5f0e6;--mut:#b9b4cc;--gold:#f2cf7a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--tx);background:radial-gradient(1.5px 1.5px at 20% 12%,#fff8,transparent),radial-gradient(1.5px 1.5px at 75% 8%,#fff8,transparent),radial-gradient(1px 1px at 45% 25%,#fff7,transparent),radial-gradient(1px 1px at 88% 30%,#fff7,transparent),radial-gradient(1px 1px at 10% 35%,#fff6,transparent),linear-gradient(180deg,var(--bg1),var(--bg2));background-color:#141a3a;background-attachment:fixed}
+main{max-width:480px;margin:0 auto;padding:22px 16px 40px}
+h1{font-size:1.35rem;text-align:center;margin:4px 0 2px;letter-spacing:.02em}
+.sub{text-align:center;color:var(--mut);font-size:.86rem;margin:0 0 4px}
+.dd{text-align:center;color:var(--gold);font-size:.95rem;margin:6px 0 14px}
+.row{display:flex;justify-content:space-between;gap:4px;align-items:flex-end;padding:8px 0 0}
+.c{flex:1;display:flex;flex-direction:column;align-items:center;cursor:pointer;background:none;border:0;color:inherit;font:inherit;padding:0}
+.fl{position:relative;width:34px;height:54px;display:flex;align-items:flex-end;justify-content:center}
+.flame{width:16px;height:30px;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;background:radial-gradient(ellipse at 50% 75%,#fff6c8 0,#ffc94d 45%,#ff8a2b 100%);transform-origin:50% 100%;transition:transform 1s,opacity 1s;box-shadow:0 0 18px 6px rgba(255,190,80,.55)}
+.flame.on{animation:fk 2.4s ease-in-out infinite}
+@keyframes fk{0%,100%{transform:scale(1,1) rotate(-1deg)}50%{transform:scale(.94,1.06) rotate(1.5deg)}}
+.body{width:26px;height:78px;border-radius:4px 4px 2px 2px;position:relative;box-shadow:inset -5px 0 8px rgba(0,0,0,.18)}
+.wick{width:2px;height:7px;background:#3a2f2a;margin-top:-1px}
+.lab{font-size:.7rem;margin-top:8px;color:var(--mut);text-align:center;line-height:1.3}
+.c.sel .lab{color:var(--gold);font-weight:700}
+.c.sel .body{outline:2px solid var(--gold);outline-offset:3px}
+.lock{opacity:.45}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:20px}
+.tag{font-size:.78rem;color:var(--gold)}
+h2{font-size:1.15rem;margin:4px 0 10px}
+.ms{font-size:1rem;line-height:1.6;margin:0 0 10px}
+.vs{font-size:.86rem;color:var(--mut);line-height:1.55;border-left:3px solid var(--gold);padding-left:10px;margin:10px 0}
+.bar{height:10px;border-radius:6px;background:rgba(255,255,255,.14);overflow:hidden;margin:12px 0 4px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#ffb347,#ffe08a);transition:width 1s}
+.cnt{font-size:.85rem;color:var(--mut)}
+select,button.b{width:100%;font:inherit;font-size:1rem;padding:12px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.25);color:var(--tx);margin-top:10px}
+button.b{background:var(--gold);color:#2a2250;font-weight:700;border:0;cursor:pointer}
+button.b.off{background:rgba(255,255,255,.12);color:var(--tx)}
+button.b:disabled{opacity:.45}
+.msg{margin-top:10px;font-size:.92rem;color:var(--gold);text-align:center}
+.t{margin-top:20px}
+.t h3{font-size:.95rem;margin:0 0 8px}
+.st{display:flex;justify-content:space-between;align-items:center;padding:9px 2px;border-bottom:1px solid var(--line);font-size:.9rem;cursor:pointer}
+.st span:last-child{font-size:.8rem}
+.mi{display:flex;gap:10px;align-items:center;width:100%;text-align:left;font:inherit;font-size:.95rem;line-height:1.5;color:var(--tx);background:rgba(0,0,0,.22);border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin-top:8px;cursor:pointer}.mi b{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.14);font-size:.85rem}.mi.ok{border-color:var(--gold)}.mi.ok b{background:var(--gold);color:#2a2250}.mi:disabled{opacity:.5}
+main{position:relative;z-index:1}
+.snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.snow i{position:absolute;top:-20px;color:#fff;opacity:.75;font-style:normal;animation:sn linear infinite}
+@keyframes sn{to{transform:translateY(110vh) translateX(24px)}}
+.gl{display:flex;justify-content:space-around;margin:-8px -10px 8px;border-top:2px solid rgba(255,255,255,.18);border-radius:0 0 50% 50%/0 0 14px 14px}
+.gl i{width:10px;height:10px;border-radius:50%;margin-top:-3px;animation:tw 1.8s ease-in-out infinite}
+.gl i:nth-child(odd){margin-top:5px}
+@keyframes tw{50%{opacity:.3}}
+.card{border-top:3px solid #e25b5b}.card.t{border-top-color:#4fbf8a}
+@media(prefers-reduced-motion:reduce){.snow{display:none}.gl i{animation:none}}
+.lk{background:none;border:0;color:var(--mut);text-decoration:underline;font:inherit;cursor:pointer}
+.note{font-size:.78rem;color:var(--mut);text-align:center;margin-top:16px}
+</style>
+</head>
+<body>
+<div class="snow" id="snow"></div><main>
+<div class="gl" id="gl"></div><h1>🎄 대림 환 촛불 미션 🎄</h1>
+<p class="sub">미션을 실천하고, 함께 촛불을 밝혀요</p>
+<div class="dd" id="dd"></div>
+<div class="row" id="row"></div>
+<div id="card"></div>
+<div id="teacher"></div>
+<p class="note" id="note"></p>
+<p class="note"><button id="tl" class="lk">교사 로그인</button></p>
+</main>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getFirestore,collection,doc,setDoc,deleteDoc,onSnapshot} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+var STU=["소피아","노트부르가","에스델","마리스텔라","미카엘(서)","미카엘(송)","비아","마르코"];
+var W=[
+{k:"w1",d:"2026-11-29",n:"대림 제1주",lab:"1주\n11/29",t:"깨어 기다려요",col:"#5b2a8c",m:"매일 자기 전 1분, 오늘 하루를 돌아보며 기도하기 (일주일 중 5일 이상)",v:"마르코 13,33-37 · 주인이 언제 올지 모르니 늘 깨어 준비하라는 말씀이에요."},
+{k:"w2",d:"2026-12-06",n:"대림 제2주",lab:"2주\n12/6",t:"마음의 길을 닦아요",col:"#9b6fd0",m:"먼저 다가가 화해하기: 미안했던 사람에게 ‘미안해’ 하고 먼저 말 건네기",v:"마르코 1,1-8 · 세례자 요한이 주님 오실 길을 곧게 준비하라고 외쳐요."},
+{k:"w3",d:"2026-12-13",n:"대림 제3주",lab:"3주\n12/13",t:"기뻐해요",col:"#f4a6c0",m:"가족이나 친구 3명에게 고마운 마음을 담은 메시지나 쪽지 전하기",v:"요한 1,6-8.19-28 · 빛이신 예수님을 증언하는 기쁨의 주일이에요. (1테살 5,16 늘 기뻐하라)"},
+{k:"w4",d:"2026-12-20",n:"대림 제4주",lab:"4주\n12/20",t:"‘예’ 하고 응답해요",col:"#f8f6ee",m:"집에서 작은 선행 3가지 실천하기 (설거지 돕기, 동생 챙기기 등), 가족과 구유 꾸미기",v:"루카 1,26-38 · 마리아가 하느님의 뜻에 ‘예’ 하고 응답하셨어요."}
+];
+var MS={w1:{p:"11/30~12/5",f:"12/6",a:["이번 주 3일 이상, 자기 전 1분 기도하기","가족에게 ‘깨어 기다리는 대림’ 이야기 들려드리기","스마트폰 없이 조용히 보내는 10분 갖기"]},w2:{p:"12/7~12/12",f:"12/13",a:["미안했던 사람에게 먼저 ‘미안해’ 말하기","자기 전 양심성찰 3일 하기","서운했던 마음을 풀고 가족을 안아 드리기"]},w3:{p:"12/14~12/19",f:"12/20",a:["고마운 사람 3명에게 감사 메시지 전하기","오늘 기쁘던 일 3가지 적어 보기 (3일)","친구 한 명에게 먼저 웃으며 칭찬하기"]},w4:{p:"12/21~12/24",f:"12/24",a:["집에서 작은 선행 3가지 실천하기","가족과 함께 구유 꾸미기","부모님 부탁에 바로 ‘네’ 하고 도와 드리기"]}};
+var checks={},lit={},db=null,teacher=false,sel=null,me=-1,noteTxt="";
+try{me=parseInt(localStorage.getItem("adv_me"));if(isNaN(me))me=-1}catch(e){}
+function today(){return new Date(Date.now()+9*36e5).toISOString().slice(0,10)}
+function isOpen(w){return teacher||today()>=w.d}
+function cnt(w){var n=0;for(var i=0;i<STU.length;i++)for(var j=0;j<3;j++)if(checks[w.k+"_"+i+"_"+j])n++;return n}
+function curIdx(){var c=0;for(var i=0;i<W.length;i++)if(today()>=W[i].d)c=i;return c}
+function render(){
+  if(sel===null)sel=curIdx();
+  var t=today(),h="";
+  W.forEach(function(w,i){
+    var op=isOpen(w),r=cnt(w)/(STU.length*3),L=!!lit[w.k],sc=L?1:(op?0.25+0.55*r:0),o=L?1:(op?0.35+0.5*r:0);
+    h+='<button class="c'+(i===sel?' sel':'')+(op?'':' lock')+'" onclick="pick('+i+')"><div class="fl">'+(op?'<div class="flame'+(L?' on':'')+'" style="transform:scale('+sc+');opacity:'+o+'"></div>':'')+'</div><div class="wick"></div><div class="body" style="background:linear-gradient(90deg,'+w.col+',#ffffff55 40%,'+w.col+')"></div><div class="lab">'+w.lab.replace("\n","<br>")+'</div></button>';
+  });
+  document.getElementById("row").innerHTML=h;
+  var dd=Math.ceil((new Date("2026-12-25T00:00:00+09:00")-Date.now())/864e5);
+  var all=W.every(function(x){return lit[x.k]});document.getElementById("dd").textContent=all?"🎄 네 개의 초가 모두 켜졌어요! 아기 예수님을 맞이해요 🌟🎁":(dd>0?"성탄까지 D-"+dd:"메리 크리스마스! 🎄");
+  var w=W[sel],op=isOpen(w),n=cnt(w),L=!!lit[w.k],c="";
+  c+='<div class="card"><div class="tag">'+w.n+' · '+w.d.slice(5).replace("-","/")+'</div><h2>'+w.t+'</h2>';
+  if(!op){c+='<p class="ms">'+w.d.slice(5).replace("-","월 ")+'일에 열려요 🔒</p></div>'}
+  else{
+    c+='<div class="cnt">미션 기간 '+MS[w.k].p+' · 최종 확인 '+MS[w.k].f+'</div><div class="vs">'+w.v+'</div>';
+    c+='<div class="bar"><i style="width:'+(n/(STU.length*3)*100)+'%"></i></div><div class="cnt">우리 반 미션 '+n+' / '+(STU.length*3)+'개 완료'+(L?' · 촛불이 켜졌어요 ✨':'')+'</div>';
+    c+='<select onchange="setMe(this.value)"><option value="-1">내 이름을 골라요</option>';
+    STU.forEach(function(s,i){c+='<option value="'+i+'"'+(i===me?' selected':'')+'>'+s+'</option>'});
+    c+='</select>';
+    var dn=0;MS[w.k].a.forEach(function(t,j){var d=me>=0&&checks[w.k+"_"+me+"_"+j];if(d)dn++;c+='<button class="mi'+(d?' ok':'')+'" '+(me<0?'disabled':'')+' onclick="tog('+sel+','+me+','+j+')"><b>'+(d?'✓':(j+1))+'</b><span>'+t+'</span></button>'});var done=dn===3;
+    if(me<0)c+='<div class="msg">이름을 고르면 미션을 체크할 수 있어요. 한 번 더 누르면 취소돼요.</div>';
+    if(me>=0&&done)c+='<div class="msg">🎁 3개 모두 성공! 불꽃이 더 환해졌어요. 최종 확인 날 선생님이 촛불을 완성해 주실 거예요.</div>';
+    if(L)c+='<div class="msg">'+(w.k==="xm"?'아기 예수님이 오셨어요. 성탄을 축하합니다! 🌟':'이번 주 촛불이 환하게 켜졌어요 🕯️')+'</div>';
+    c+='</div>';
+  }
+  document.getElementById("card").innerHTML=c;
+  var T="";
+  if(teacher&&op){
+    T='<div class="card t"><h3>교사 모드 · '+w.n+'</h3>';
+    STU.forEach(function(s,i){var q=0,bx="";for(var j=0;j<3;j++){var d=checks[w.k+"_"+i+"_"+j];if(d)q++;bx+='<span onclick="tog('+sel+','+i+','+j+')" style="cursor:pointer;padding:2px 5px">'+(d?'✅':'⬜')+'</span>'}T+='<div class="st"><span>'+s+' ('+q+'/3)</span><span>'+bx+'</span></div>'});
+    T+='<button class="b'+(L?' off':'')+'" onclick="light('+sel+')">'+(L?'촛불 끄기':'🕯️ 최종 확인 · 촛불 켜기')+'</button></div>';
+  }
+  document.getElementById("teacher").innerHTML=T;
+  document.getElementById("note").textContent=noteTxt;
+}
+(function(){var s=document.getElementById("snow"),h="";for(var i=0;i<28;i++){h+='<i style="left:'+(Math.random()*100)+'%;font-size:'+(8+Math.random()*10)+'px;animation-duration:'+(7+Math.random()*9)+'s;animation-delay:-'+(Math.random()*12)+'s">❄</i>'}s.innerHTML=h;var g="",cl=["#ff5d5d","#ffd166","#5dd39e","#6ec1ff"];for(var j=0;j<14;j++){g+='<i style="background:'+cl[j%4]+';box-shadow:0 0 8px '+cl[j%4]+';animation-delay:-'+(j*0.3)+'s"></i>'}document.getElementById("gl").innerHTML=g})();
+function pick(i){sel=i;render()}
+function setMe(v){me=parseInt(v);try{localStorage.setItem("adv_me",String(me))}catch(e){}render()}
+var CFG={apiKey:"AIzaSyCXcI-CB6bVBCmeaLkrz-3Vj3-Sk0kB_7s",authDomain:"candle-8e835.firebaseapp.com",projectId:"candle-8e835",storageBucket:"candle-8e835.firebasestorage.app",messagingSenderId:"746526622477",appId:"1:746526622477:web:fa1731530f0f76bb4fe644"};
+var fdb=null,auth=null,tl=document.getElementById("tl");
+async function tog(wi,i,j){
+  var k=W[wi].k+"_"+i+"_"+j,on=!checks[k];
+  if(on)checks[k]=1;else delete checks[k];
+  render();
+  if(fdb){try{var r=doc(fdb,"checks",k);if(on)await setDoc(r,{w:W[wi].k,i:i,j:j,done:true});else await deleteDoc(r)}catch(e){noteTxt="저장하지 못했어요. 다시 시도해 주세요.";render()}}
+}
+async function light(wi){
+  var k=W[wi].k,on=!lit[k];
+  if(on)lit[k]=1;else delete lit[k];
+  render();
+  if(fdb){try{await setDoc(doc(fdb,"candles",k),{lit:on})}catch(e){noteTxt="저장하지 못했어요. 교사 로그인을 확인해 주세요.";render()}}
+}
+window.pick=pick;window.setMe=setMe;window.tog=tog;window.light=light;
+tl.onclick=function(){
+  if(!auth)return;
+  if(teacher){signOut(auth);return}
+  var em=prompt("교사 이메일"),pw=em?prompt("비밀번호"):null;
+  if(pw)signInWithEmailAndPassword(auth,em,pw).catch(function(){noteTxt="로그인에 실패했어요.";render()});
+};
+render();
+if(CFG.apiKey&&CFG.apiKey.indexOf("여기")<0){
+  try{
+    var app=initializeApp(CFG);fdb=getFirestore(app);auth=getAuth(app);
+    var to=setTimeout(function(){noteTxt="연결이 느려요. 잠시 후 다시 열어 주세요.";render()},10000);
+    onSnapshot(collection(fdb,"checks"),function(sn){clearTimeout(to);checks={};sn.forEach(function(d){checks[d.id]=1});render()},function(){noteTxt="연결에 문제가 있어요.";render()});
+    onSnapshot(collection(fdb,"candles"),function(sn){lit={};sn.forEach(function(d){if(d.data().lit)lit[d.id]=1});render()},function(){});
+    onAuthStateChanged(auth,function(u){teacher=!!u;tl.textContent=u?"교사 로그아웃":"교사 로그인";render()});
+  }catch(e){noteTxt="Firebase 설정값을 확인해 주세요.";render()}
+}else{noteTxt="미리보기 상태예요. Firebase 설정 전이라 체크가 저장되지 않아요.";render()}
+</script>
+</body>
+</html>
