@@ -67,7 +67,7 @@ main{position:relative;z-index:1}
 <div id="card"></div>
 <div id="teacher"></div>
 <p class="note" id="note"></p>
-<p class="note"><button id="tl" class="lk">교사 로그인</button></p>
+<p class="note"><button id="tl" class="lk" style="display:none">교사 로그인</button></p>
 </main>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -125,8 +125,14 @@ function render(){
 (function(){var s=document.getElementById("snow"),h="";for(var i=0;i<28;i++){h+='<i style="left:'+(Math.random()*100)+'%;font-size:'+(8+Math.random()*10)+'px;animation-duration:'+(7+Math.random()*9)+'s;animation-delay:-'+(Math.random()*12)+'s">❄</i>'}s.innerHTML=h;var g="",cl=["#ff5d5d","#ffd166","#5dd39e","#6ec1ff"];for(var j=0;j<14;j++){g+='<i style="background:'+cl[j%4]+';box-shadow:0 0 8px '+cl[j%4]+';animation-delay:-'+(j*0.3)+'s"></i>'}document.getElementById("gl").innerHTML=g})();
 function pick(i){sel=i;render()}
 function setMe(v){me=parseInt(v);try{localStorage.setItem("adv_me",String(me))}catch(e){}render()}
-var CFG={apiKey:"AIzaSyCXcI-CB6bVBCmeaLkrz-3Vj3-Sk0kB_7s",authDomain:"candle-8e835.firebaseapp.com",projectId:"candle-8e835",storageBucket:"candle-8e835.firebasestorage.app",messagingSenderId:"746526622477",appId:"1:746526622477:web:fa1731530f0f76bb4fe644"};
+var CFG={apiKey: "AIzaSyCXcI-CB6bVBCmeaLkrz-3Vj3-Sk0kB_7s",
+  authDomain: "candle-8e835.firebaseapp.com",
+  projectId: "candle-8e835",
+  storageBucket: "candle-8e835.firebasestorage.app",
+  messagingSenderId: "746526622477",
+  appId: "1:746526622477:web:fa1731530f0f76bb4fe644"};
 var fdb=null,auth=null,tl=document.getElementById("tl");
+if(location.hash==="#teacher")tl.style.display="";
 async function tog(wi,i,j){
   var k=W[wi].k+"_"+i+"_"+j,on=!checks[k];
   if(on)checks[k]=1;else delete checks[k];
